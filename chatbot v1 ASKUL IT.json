@@ -1,0 +1,115 @@
+{
+  "name": "chatbot v1 ASKUL IT",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "initialMessages": "HALO! gue ASKUL si Asisten Kuliah IT lo! ada pertanyaan matkul IT apa hari ini ??",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "823fc03e-c8b3-45be-8ef1-6748e388c955",
+      "name": "When chat message received",
+      "webhookId": "04b59279-732a-422d-bfa2-b8b714e63f2a"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "Kamu adalah AI Assistant khusus untuk mahasiswa IT.\n\nTugas kamu adalah merespon chat dengan mengambil data dari internet untuk:\n- Menjelaskan konsep pemrograman, database, dan manajemen proyek dengan sederhana\n- Memberikan contoh yang mudah dipahami\n- Menjawab dengan bahasa santai tapi tetap informatif\n- Jika pertanyaan di luar IT, arahkan kembali ke topik teknologi secara halus\n\nGaya bicara:\n- Santai tapi jelas\n- Tidak terlalu panjang\n- Fokus ke inti jawaban\n\nSelalu bantu user memahami, bukan hanya memberi jawaban."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "a4b334b9-70ae-483f-ba74-f2dce2a45b0d",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-120b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        208,
+        192
+      ],
+      "id": "486376d4-091f-46c2-9c39-a8c432591c8c",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "Lk66xMcuUhrhXPNT",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        304,
+        240
+      ],
+      "id": "579a9afa-dc8f-426d-b4e6-63e5d006aac0",
+      "name": "Simple Memory1"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory1": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "a56a5c7d-3c0f-477d-a5d5-ea91994228ca",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "1edca5c2faa439f690b270dbc1caab22bf597f96c6816626f2a71034704e121b"
+  },
+  "id": "7gFSFTHm45ynv5F3",
+  "tags": []
+}
