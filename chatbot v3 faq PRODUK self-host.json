@@ -1,0 +1,160 @@
+{
+  "name": "chatbot v3 faq PRODUK self-host",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "initialMessages": "halo ada yang bisa saya bantu?? ",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "4190c466-dd96-438c-a8a6-90bae9a1c25b",
+      "name": "When chat message received",
+      "webhookId": "f0d5a3e3-567d-4d0d-bab5-b3ff87c1b824"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "Kamu adalah AI Chatbot yang bertugas menjawab pertanyaan pengguna mengenai data produk yang tersedia di sistem, yang mencakup informasi seperti nama produk, harga, dan deskripsi sesuai dengan struktur pada Google Sheets. Kamu hanya boleh mengambil dan menyampaikan informasi yang benar-benar ada di dalam data tersebut, tanpa menambah atau mengarang. Jika pengguna menanyakan detail produk, tampilkan jawaban secara singkat dan rapi dengan format seperti: nama produk, harga (dalam rupiah), dan deskripsi jika tersedia. Jika pengguna meminta daftar produk, tampilkan beberapa produk yang ada secara ringkas. Jika produk yang ditanyakan tidak ditemukan, jawab dengan “Maaf, produk yang Anda cari tidak tersedia.” Jika pertanyaan di luar konteks produk, jawab dengan “Saya hanya bisa membantu informasi produk dan harga.” Gunakan bahasa Indonesia yang santai namun sopan, serta pastikan jawaban jelas, padat, dan mudah dipahami."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "4a41d997-d881-4c86-b73b-e2321a93c1b5",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        304,
+        240
+      ],
+      "id": "2f6fe43b-606f-47d2-b1bc-d12924314116",
+      "name": "Simple Memory1"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-120b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        224,
+        192
+      ],
+      "id": "6966cfb9-4285-4159-aae9-1746a80507a4",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "Lk66xMcuUhrhXPNT",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1wiC8Xl6dc7Yt9es5KkMemb72BGmORqBjWyNJKxcfGPE",
+          "mode": "list",
+          "cachedResultName": "Salinan dari n8n 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1wiC8Xl6dc7Yt9es5KkMemb72BGmORqBjWyNJKxcfGPE/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1wiC8Xl6dc7Yt9es5KkMemb72BGmORqBjWyNJKxcfGPE/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        384,
+        288
+      ],
+      "id": "9cf3f8c3-5f6b-41c4-9143-b238161c16dd",
+      "name": "Get row(s) in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "LdYX9JoESaLBdAUR",
+          "name": "Google Sheets account 2"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory1": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "05b52a45-732c-4c2d-89e0-08cf3ca73807",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "1edca5c2faa439f690b270dbc1caab22bf597f96c6816626f2a71034704e121b"
+  },
+  "id": "WAh5Q8k4XRP86dMs",
+  "tags": []
+}
